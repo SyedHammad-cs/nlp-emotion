@@ -1,0 +1,81 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Emotion Detector — DistilBERT</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="hero">
+        <h1>Emotion Detector</h1>
+        <p class="subtitle">
+          Fine-tuned DistilBERT for 6 emotions — try it live.
+        </p>
+        <div class="meta-cards">
+          <div class="card small">
+            <h3>Model</h3>
+            <p>DistilBERT</p>
+          </div>
+          <div class="card small">
+            <h3>Accuracy</h3>
+            <p>Test ≈ <strong>87.30%</strong></p>
+          </div>
+          <div class="card small">
+            <h3>Baseline</h3>
+            <p>TF-IDF: 81% · LSTM: 25%</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-grid">
+        <section class="card demo-card">
+          <h2>Try the Model</h2>
+          <textarea
+            id="inputText"
+            placeholder="Type or paste a sentence here..."
+            rows="5"
+          ></textarea>
+          <div class="controls">
+            <button id="predictBtn">Predict Emotion</button>
+            <button id="clearBtn" class="ghost">Clear</button>
+          </div>
+
+          <div id="results" class="results hidden">
+            <h3>Predictions</h3>
+            <ul id="predList"></ul>
+          </div>
+        </section>
+
+        <aside class="card info-card">
+          <h3>About</h3>
+          <p>
+            This demo uses a DistilBERT model fine-tuned to classify text into
+            <strong>joy, anger, sadness, fear, surprise, love</strong>.
+          </p>
+
+          <h3>Resources</h3>
+          <ul>
+            <li><a href="/report" target="_blank">Project Report (PDF)</a></li>
+            <!-- <li><a href="" target="_blank">Source code (add your repo)</a></li> -->
+          </ul>
+
+          <h3>How it works</h3>
+          <ol>
+            <li>Enter text and click <em>Predict Emotion</em>.</li>
+            <li>Flask backend returns top predictions with confidence.</li>
+            <li>Use for demo, testing, and presentation.</li>
+          </ol>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <p>DistilBERT emotion classifier &middot; Hammad | 2025</p>
+      </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

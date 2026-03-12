@@ -1,0 +1,5 @@
+flask==2.2.5
+torch>=1.13.0
+transformers==4.57.1
+safetensors
+numpy
